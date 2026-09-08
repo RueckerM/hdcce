@@ -187,7 +187,7 @@ hdcce_estimator <- function(data, obs_N, obs_T, dictionaries = NULL,
   Pi_hat <- diag(1, obs_T, obs_T) - tcrossprod(Q_hat)
 
   #==========================================================================#
-  # Step 1 d): centre (dictionary case only) and project
+  # Step 1 d): center (dictionary case only) and project
   #==========================================================================#
   if(use_dict){
     Design_raw <- .hdcce_center_units(Phi, obs_N, obs_T)

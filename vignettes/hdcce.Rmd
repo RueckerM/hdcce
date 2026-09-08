@@ -10,7 +10,7 @@ vignette: >
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>", message = FALSE,
                       fig.width = 6.5, fig.height = 3.6, fig.align = "center")
-options(width = 88)
+old <- options(width = 88)
 set.seed(20260810)
 ```
 
@@ -323,3 +323,9 @@ in high-dimensional panel data models with interactive fixed effects.
 Rücker, M., Vogt, M. and Linton, O. (2026). High-dimensional panel data models
 with interactive fixed effects: beyond the linear case.
 [arXiv:2608.02055](https://arxiv.org/abs/2608.02055)
+
+
+```{r cleanup, include=FALSE}
+options(old)
+```
+

@@ -1,7 +1,9 @@
 #' Generate toy panel data
 #'
-#' \code{generate_data} generates data as in simulation section of Rücker et al. (2025).
-#'  \bold{data_estimation.rda} and \bold{data_inference.rda} of the package.
+#' \code{generate_data} simulates panel data as in the simulation section of
+#' Rücker et al. (2025). It was used to create the data sets
+#' \code{\link{data_estimation}} and \code{\link{data_inference}} shipped with
+#' the package.
 #' @param obs_N Number of cross-section units.
 #' @param obs_T Number of time periods.
 #' @param p Number of regressors/covariates.
@@ -21,7 +23,6 @@
 #'
 #'# Set the parameters
 #'#-----------------------------------------------------------------------------
-#'\dontrun{
 #'# Set the number of cross-sections, time periods
 #'obs_N  <- 20
 #'obs_T  <- 20
@@ -33,20 +34,17 @@
 #'
 #'# Simulate the data
 #'set.seed(2025)
-#'data <- generate_data(obs_N = obs_N, obs_T = obs_T, p,  mu = mu,
+#'sim <- generate_data(obs_N = obs_N, obs_T = obs_T, p,  mu = mu,
 #'                              RHO = RHO)
-#'data_estimation <- data$data_estimation
-#'data_inference <- data$data_inference
-#'save(data_estimation, file = "data_estimation.rda", compress = TRUE)
-#'save(data_inference, file = "data_inference.rda", compress = TRUE)
-#'}
+#' dim(sim$data_estimation$x)
+#' dim(sim$data_inference$y)     # one column per signal c** = 0, 0.1, 0.2
 #' @references  Rücker, M., Vogt, M., Linton, O. and Walsh, C. (2025).
-#'   Estimation and inference in high-dimensional panel data models with
-#'   interactive fixed effects. \emph{Quantitative Economics}, 16(4),
-#'   1457--1509. \doi{10.3982/QE2308}.
+#' Estimation and inference in high-dimensional panel data models with
+#' interactive fixed effects. \emph{Quantitative Economics}, 16(4),
+#' 1457--1509. \doi{10.3982/QE2308}.
 #'
-#'   Rücker, M., Vogt, M. and Linton, O. (2026) "High-Dimensional Panel Data Models with
-#'   Interactive Fixed Effects: Beyond the Linear Case" \url{https://arxiv.org/pdf/2608.02055}.
+#'Rücker, M., Vogt, M. and Linton, O. (2026) "High-Dimensional Panel Data Models with
+#'Interactive Fixed Effects: Beyond the Linear Case" \url{https://arxiv.org/pdf/2608.02055}.
 #' @export
 generate_data <- function(obs_N, obs_T, p, mu, RHO){
 
@@ -60,12 +58,10 @@ generate_data <- function(obs_N, obs_T, p, mu, RHO){
   if(p < 10){
     beta <- rep(1, p)
     group_size <- (p-1)/3
-    message( beta)
   }else{
    group_size <- (p-1)/3
    beta_group <- c(1,1,1, rep(0, (group_size-3)))
    beta <- c(1, rep(beta_group, 3))
-   message( beta)
   }
 
   X <- numeric(p)
@@ -82,9 +78,6 @@ generate_data <- function(obs_N, obs_T, p, mu, RHO){
   F_3 <- as.vector(stats::arima.sim(model = list(ar = 0.5), n = obs_T,
                              innov = stats::rnorm(n = obs_T, mean = 0, sd = sqrt(0.75))))
   F_matrix <- cbind(F_1, F_2, F_3)
-
-  # Oracle projection matrix
-  Pi <- diag(1, obs_T, obs_T) - F_matrix %*% solve((t(F_matrix) %*% F_matrix)) %*% t(F_matrix)
 
   # Covariance matrix of G_i
   Sigma_G <- matrix(RHO, nrow = (K + p - 1 ),

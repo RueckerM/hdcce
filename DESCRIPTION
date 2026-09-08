@@ -10,8 +10,8 @@ Authors@R: c(
     person(given = "Michael", family = "Vogt", role = "aut"),
     person(given = "Oliver", family = "Linton", role = "aut"),
     person(given = "Christopher", family = "Walsh", role = "aut"))
-Description: Lasso-type estimation and desparsified inference for panel data
-    models with interactive fixed effects and a large number of regressors. The
+Description: Estimation and inference for panel data
+    models with interactive fixed effects. The
     methods cover i) the linear specification of Ruecker, M., Vogt, M.,
     Linton, O. and Walsh, C. (2025) "Estimation and Inference in
     High-Dimensional Panel Data Models with Interactive Fixed Effects"
